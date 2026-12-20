@@ -3,473 +3,443 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PrabeshQuiz</title>
+    <meta name="author" content="Prabesh Luitel">
+    <title>Topic 2 Quiz</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        :root {
+            color-scheme: light;
+            --ink: #17212b;
+            --muted: #59636f;
+            --line: #dce1e6;
+            --accent: #244b79;
+            --accent-light: #f2f6fb;
+            --green: #245c3e;
+            --red: #943d3d;
         }
-        
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
             margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            color: #333;
-            line-height: 1.5;
-        }
-        
-        .quiz-container {
             background: #fff;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            padding: 25px;
-            max-width: 700px;
-            width: 100%;
-            transition: all 0.3s ease;
+            color: var(--ink);
+            font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            -webkit-text-size-adjust: 100%;
         }
-        
-        .question {
-            font-size: clamp(18px, 4vw, 22px);
-            margin-bottom: 20px;
-            font-weight: 600;
-            color: #2c3e50;
-            line-height: 1.4;
+        .quiz-container {
+            width: min(100% - 48px, 760px);
+            margin: 0 auto;
+            padding: clamp(32px, 6vw, 72px) 0 24px;
         }
-        
-        .options {
-            list-style-type: none;
-            padding: 0;
+        .quiz-header { margin-bottom: 30px; }
+        .topic {
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 650;
+            margin: 0 0 8px;
         }
-        
-        .options li {
-            margin-bottom: 12px;
-            padding: 12px;
-            border-radius: 8px;
-            transition: background-color 0.2s;
-            border: 1px solid #e0e0e0;
-        }
-        
-        .options li:hover {
-            background-color: #f5f9ff;
-        }
-        
-        .options label {
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-            font-size: clamp(16px, 3.5vw, 18px);
-        }
-        
-        .options input {
-            margin-right: 12px;
-            transform: scale(1.2);
-            min-width: 18px;
-        }
-        
-        .btn {
-            display: inline-block;
-            padding: 12px 25px;
-            font-size: 16px;
-            font-weight: 600;
-            color: #fff;
-            background: linear-gradient(to right, #2575fc, #6a11cb);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.3s;
-            box-shadow: 0 4px 10px rgba(106, 17, 203, 0.3);
-            width: 100%;
-            max-width: 200px;
-        }
-        
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(106, 17, 203, 0.4);
-        }
-        
-        .btn:disabled {
-            background: #bdc3c7;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-        
-        .score {
-            font-size: clamp(20px, 5vw, 24px);
-            margin: 20px 0;
-            text-align: center;
+        h1 {
+            font-size: clamp(25px, 4vw, 34px);
             font-weight: 700;
-            color: #2c3e50;
+            line-height: 1.22;
+            letter-spacing: -.025em;
+            margin: 0 0 8px;
         }
-        
-        .feedback-container {
-            margin-top: 25px;
-            border-top: 2px solid #ecf0f1;
-            padding-top: 20px;
+        .quiz-description {
+            color: var(--muted);
+            margin: 0;
+            font-size: 15px;
         }
-        
-        .feedback-item {
-            margin-bottom: 20px;
-            padding: 15px;
-            border-radius: 10px;
-            background-color: #f8f9fa;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-        }
-        
-        .feedback-question {
+        .question-counter {
+            font-size: 13px;
+            color: var(--muted);
             font-weight: 600;
-            margin-bottom: 12px;
-            color: #2c3e50;
-            font-size: clamp(16px, 3.5vw, 18px);
+            font-variant-numeric: tabular-nums;
+            margin-bottom: 9px;
         }
-        
-        .feedback-answer {
-            display: flex;
-            flex-direction: column;
-            margin: 8px 0;
-            padding: 10px;
-            border-radius: 5px;
-            font-size: clamp(14px, 3vw, 16px);
-        }
-        
-        .correct {
-            background-color: #d4edda;
-            color: #155724;
-            border-left: 4px solid #28a745;
-        }
-        
-        .incorrect {
-            background-color: #f8d7da;
-            color: #721c24;
-            border-left: 4px solid #dc3545;
-        }
-        
-        .feedback-label {
-            font-weight: 600;
-            margin-bottom: 5px;
-        }
-        
         .progress-bar {
-            height: 8px;
-            background-color: #ecf0f1;
-            border-radius: 4px;
-            margin: 20px 0;
+            height: 4px;
+            background: #e8ebee;
+            border-radius: 2px;
             overflow: hidden;
+            margin-bottom: 30px;
         }
-        
         .progress {
             height: 100%;
-            background: linear-gradient(to right, #2575fc, #6a11cb);
-            border-radius: 4px;
-            transition: width 0.5s ease;
+            background: var(--accent);
+            border-radius: 2px;
+            transition: width .25s ease;
         }
-        
-        .question-counter {
-            text-align: right;
-            color: #7f8c8d;
-            margin-bottom: 10px;
-            font-size: clamp(14px, 3vw, 16px);
+        .question {
+            font-size: clamp(19px, 3.2vw, 23px);
+            font-weight: 650;
+            line-height: 1.45;
+            margin: 0 0 20px;
         }
-        
-        .result-emoji {
-            font-size: clamp(30px, 8vw, 40px);
-            text-align: center;
-            margin: 10px 0;
+        .question pre, .feedback-question pre {
+            max-width: 100%;
+            overflow-x: auto;
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: #f7f8fa;
+            font: 14px/1.6 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            margin-top: 12px !important;
+            font-weight: 400;
         }
-        
-        .restart-btn {
-            display: block;
-            margin: 20px auto 0;
-            background: linear-gradient(to right, #00b09b, #96c93d);
-            max-width: 250px;
+        .question pre code, .feedback-question pre code { font: inherit; }
+        .options {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 10px;
         }
-        
-        h1 {
-            text-align: center;
-            color: #2c3e50;
-            margin-bottom: 10px;
-            font-size: clamp(24px, 5vw, 32px);
+        .options li { margin: 0; min-width: 0; }
+        .options label {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            min-height: 56px;
+            padding: 15px 17px;
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            cursor: pointer;
+            transition: border-color .15s, background-color .15s;
+            overflow-wrap: anywhere;
         }
-        
-        .quiz-description {
-            text-align: center;
-            color: #7f8c8d;
-            margin-bottom: 25px;
-            font-size: clamp(14px, 3vw, 16px);
+        .option-content { min-width: 0; flex: 1; }
+        .option-content pre, .feedback-answer pre {
+            max-width: 100%;
+            overflow-x: auto;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: 5px;
+            background: #f7f8fa;
+            color: var(--ink);
+            font: 14px/1.6 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+            margin: 0;
+            tab-size: 4;
         }
-        
+        .option-content pre code, .feedback-answer pre code { font: inherit; }
+        .question pre, .feedback-question pre { tab-size: 4; }
+        .feedback-answer pre { margin-top: 6px; }
+        .credit { font-size: 12px; color: var(--muted); margin: 5px 0 0; }
+        .options label:hover { background: #f8fafc; border-color: #9daab8; }
+        .options label:has(input:checked) {
+            border-color: var(--accent);
+            background: var(--accent-light);
+        }
+        .options input {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            margin: 4px 0 0;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+        .options label:has(input:focus-visible) {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+        }
         .btn-container {
             display: flex;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+        .btn {
+            display: inline-flex;
             justify-content: center;
-            margin-top: 20px;
+            align-items: center;
+            gap: 12px;
+            min-height: 46px;
+            padding: 10px 20px;
+            border: 1px solid var(--accent);
+            border-radius: 6px;
+            background: var(--accent);
+            color: white;
+            font: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color .15s;
         }
-        
-        .shuffle-info {
+        .btn:not(:disabled):hover { background: #193958; border-color: #193958; }
+        .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .btn:disabled {
+            background: #edf0f3;
+            border-color: #edf0f3;
+            color: #65707d;
+            cursor: not-allowed;
+        }
+        .btn-arrow { font-size: 19px; line-height: 1; }
+        #result:empty { display: none; }
+        .result-summary {
+            padding: 24px 0;
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+        }
+        .score-label { font-size: 14px; color: var(--muted); font-weight: 600; margin: 0; }
+        .score { font-size: 40px; font-weight: 700; line-height: 1.2; margin: 4px 0 8px; font-variant-numeric: tabular-nums; }
+        .result-message { margin: 0; color: var(--muted); }
+        .feedback-container { margin-top: 24px; }
+        .feedback-container h2 { font-size: 19px; margin: 0 0 16px; }
+        .feedback-item {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+        }
+        .feedback-question { font-weight: 650; margin: 0 0 12px; }
+        .feedback-answer {
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 4px;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+        .feedback-answer.correct { background: #f2f8f4; color: var(--green); border-left: 3px solid #6b9679; }
+        .feedback-answer.incorrect { background: #fcf4f4; color: var(--red); border-left: 3px solid #c37b7b; }
+        .feedback-label { font-weight: 650; }
+        .explanation { color: var(--muted); margin: 12px 0 0; font-size: 15px; }
+        .footer {
+            border-top: 1px solid var(--line);
+            margin-top: 36px;
+            padding-top: 15px;
+            color: var(--muted);
+            font-size: 12px;
             text-align: center;
-            color: #6c757d;
-            font-size: 14px;
-            margin-top: 10px;
-            font-style: italic;
         }
-        
-        /* Mobile-specific adjustments */
-        @media (max-width: 768px) {
-            body {
-                padding: 15px;
-            }
-            
-            .quiz-container {
-                padding: 20px 15px;
-                border-radius: 10px;
-            }
-            
-            .options li {
-                padding: 10px;
-                margin-bottom: 10px;
-            }
-            
-            .feedback-item {
-                padding: 12px;
-                margin-bottom: 15px;
-            }
-            
-            .feedback-answer {
-                padding: 8px;
-            }
-            
-            .btn {
-                padding: 10px 20px;
-                font-size: 15px;
-            }
+        [hidden] { display: none !important; }
+        @media (max-width: 520px) {
+            .quiz-container { width: calc(100% - 32px); padding-top: 24px; }
+            .quiz-header { margin-bottom: 24px; }
+            .progress-bar { margin-bottom: 24px; }
+            .options label { padding: 13px; }
+            .btn { width: 100%; }
+            .footer { margin-top: 28px; }
         }
-        
-        @media (max-width: 480px) {
-            body {
-                padding: 10px;
-            }
-            
-            .quiz-container {
-                padding: 15px 10px;
-            }
-            
-            .options li {
-                padding: 8px;
-            }
-            
-            .feedback-item {
-                padding: 10px;
-            }
-            
-            .question-counter {
-                text-align: center;
-            }
-            
-            .feedback-answer {
-                flex-direction: column;
-            }
-            
-            .feedback-label {
-                min-width: auto;
-                margin-bottom: 5px;
-            }
-        }
-        
-        /* Large screen adjustments */
-        @media (min-width: 1200px) {
-            .quiz-container {
-                max-width: 800px;
-                padding: 30px;
-            }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { transition: none !important; }
         }
     </style>
 </head>
 <body>
-    <div class="quiz-container">
-        <h1 id="quiz-title">Quiz Title</h1>
-        <p id="quiz-description" class="quiz-description">Quiz Description</p>
-        <div class="shuffle-info">Practice is the path to excellence - every line of code moves you forward</div>
-        
-        <div class="question-counter">
-            Question <span id="current-question">1</span> of <span id="total-questions">0</span>
+    <main class="quiz-container">
+        <header class="quiz-header">
+            <p class="topic" id="quiz-topic"></p>
+            <h1 id="quiz-title">Pandas &amp; NumPy in Action</h1>
+            <p id="quiz-description" class="quiz-description"></p>
+        </header>
+        <div id="quiz-progress">
+            <div class="question-counter" aria-live="polite">
+                Question <span id="current-question">1</span> of <span id="total-questions">0</span>
+            </div>
+            <div class="progress-bar" id="progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress" id="progress" style="width: 0%"></div>
+            </div>
         </div>
-        <div class="progress-bar">
-            <div class="progress" id="progress" style="width: 0%"></div>
+        <div id="quiz"></div>
+        <div class="btn-container" id="next-actions">
+            <button id="next-btn" class="btn" disabled>Next question <span class="btn-arrow" aria-hidden="true">→</span></button>
         </div>
-        
-        <div id="quiz">
-            <!-- Quiz content will be injected here -->
-        </div>
-        <div class="btn-container">
-            <button id="next-btn" class="btn" disabled>Next Question</button>
-        </div>
-        <div id="result" class="score"></div>
-        <!-- Copyright footer -->
-        <div style="margin-top:12px; text-align:center; color:#95a5a6; font-size:12px; user-select:none;">
-        © <script>document.write(new Date().getFullYear());</script> Prabesh Luitel
-        </div>
-    </div>
+        <div id="result"></div>
+        <footer class="footer">© <span id="copyright-year"></span> Prabesh Luitel</footer>
+    </main>
 
     <script>
         // ============================================
         // QUIZ CONFIGURATION - EDIT THIS SECTION ONLY
         // ============================================
         const quizConfig = {
-            // Page title (shown in browser tab)
-            pageTitle: "Topic 2 Quiz",
-            
-            // Quiz title (shown on the page)
-            quizTitle: "Pandas NumPy in Action",
-            
-            // Quiz description
-            quizDescription: "Test your knowledge of Pandas and NumPy",
-            
-            // Quiz questions array
-            questions: [
-    {
-        question: "What is the purpose of a user-defined function in Python?",
-        options: [
-            "To create reusable blocks of code",
-            "To process missing values",
-            "To filter rows and columns in a DataFrame",
-            "To visualize data"
-        ],
-        answer: "To create reusable blocks of code",
-        explanation: "User-defined functions allow you to create reusable blocks of code that can be called multiple times with different inputs."
-    },
-    {
-        question: "Which of the following is a valid way to call a function in Python?",
-        options: [
-            "function name",
-            "function name()",
-            "call function name()",
-            "None of the above"
-        ],
-        answer: "None of the above",
-        explanation: "The correct way to call a function in Python is by using its name followed by parentheses, like function_name()."
-    },
-    {
-        question: "What method is used to filter rows in a DataFrame based on a condition?",
-        options: [
-            "df.isnull()",
-            "df.filter()",
-            "df.loc[condition]",
-            "df.fillna()"
-        ],
-        answer: "df.loc[condition]",
-        explanation: "The df.loc[] method is used to filter rows based on a condition in a pandas DataFrame."
-    },
-    {
-        question: "How can you check for missing values in a DataFrame?",
-        options: [
-            "df.isnull()",
-            "df.describe()",
-            "df.dropna()",
-            "df.mean()"
-        ],
-        answer: "df.isnull()",
-        explanation: "The df.isnull() method returns a DataFrame of the same shape with True where values are missing and False otherwise."
-    },
-    {
-        question: "What is the first step when handling missing values in a dataset?",
-        options: [
-            "Delete rows with missing values",
-            "Identify the missing data",
-            "Replace missing values with the mean",
-            "Ignore the missing values"
-        ],
-        answer: "Identify the missing data",
-        explanation: "The first step in handling missing values is always to identify where and how much data is missing using methods like df.isnull().sum()."
-    },
-    {
-        question: "What is the purpose of a return statement in a function?",
-        options: ["Terminate a function", "Return a value to the caller", "Print a message", "None of the above"],
-        answer: "Return a value to the caller",
-        explanation: "The return statement sends a value back to the code that called the function, allowing the function to produce output."
-    },
-    {
-        question: "Which of these is a correct function definition in Python?",
-        options: [
-            "def my_function: return 5",
-            "def my_function(): return 5",
-            "function my_function(): return 5",
-            "function my_function: return 5"
-        ],
-        answer: "def my_function(): return 5",
-        explanation: "Python function definitions use the 'def' keyword followed by the function name, parentheses, and a colon."
-    },
-    {
-        question: "What does the following code do?<br><br><pre style='font-family: monospace; background: #f5f5f5; padding: 10px; border-radius: 5px; white-space: pre-wrap;'>def add(a, b):\n    return a + b</pre>",
-        options: ["Adds two numbers", "Subtracts two numbers", "Multiplies two numbers", "None of the above"],
-        answer: "Adds two numbers",
-        explanation: "The function takes two parameters (a and b) and returns their sum using the + operator."
-    },
-    {
-        question: "Which pandas method is used to filter rows by condition?",
-        options: ["df.loc[]", "df.filter()", "df.query()", "df.drop()"],
-        answer: "df.loc[]",
-        explanation: "df.loc[] is primarily used for label-based indexing but can also filter rows using boolean conditions."
-    },
-    {
-        question: "What does df.head() do in pandas?",
-        options: ["Displays the first n rows", "Displays the last n rows", "Sorts the rows", "Drops missing values"],
-        answer: "Displays the first n rows",
-        explanation: "By default, df.head() shows the first 5 rows, but you can specify a different number as an argument."
-    },
-    {
-        question: "What method is used to select specific columns in pandas?",
-        options: ["df[['col1', 'col2']]", "df.select('col1', 'col2')", "df.choose(['col1', 'col2'])", "df.columns('col1', 'col2')"],
-        answer: "df[['col1', 'col2']]",
-        explanation: "Using double brackets df[['col1', 'col2']] is the standard way to select multiple specific columns from a DataFrame."
-    },
-    {
-        question: "What function checks for missing values in a DataFrame?",
-        options: ["df.isnull()", "df.notnull()", "df.checknull()", "df.isnan()"],
-        answer: "df.isnull()",
-        explanation: "df.isnull() returns a DataFrame of the same shape with True where values are missing (NaN or None) and False otherwise."
-    },
-    {
-        question: "Which method is used to fill missing values in pandas?",
-        options: ["df.fillna()", "df.dropna()", "df.impute()", "df.fill()"],
-        answer: "df.fillna()",
-        explanation: "df.fillna() replaces missing values with a specified value or using methods like forward fill or backward fill."
-    },
-    {
-        question: "What is the first step when handling missing data?",
-        options: ["Identify missing data", "Fill missing values", "Drop missing rows", "Replace missing values with zero"],
-        answer: "Identify missing data",
-        explanation: "Before handling missing data, you must first identify where and how much data is missing using methods like df.isnull().sum()."
-    },
-    {
-        question: "What does the following function return?<br><br><pre style='font-family: monospace; background: #f5f5f5; padding: 10px; border-radius: 5px; white-space: pre-wrap;'>def square(x):\n    return x * x\n\nprint(square(4))</pre>",
-        options: ["16", "8", "4", "Error"],
-        answer: "16",
-        explanation: "The square function multiplies the input by itself, so square(4) returns 4 * 4 = 16."
-    },
-    {
-        question: "Which of the following filters rows where column 'A' is greater than 10?",
-        options: [
-            "df[df['A'] > 10]",
-            "df.loc[df['A'] > 10]",
-            "df.query('A > 10')",
-            "All of the above"
-        ],
-        answer: "All of the above",
-        explanation: "All three methods are valid ways to filter rows in pandas based on a condition. They achieve the same result using different syntax."
-    },
-    {
-        question: "What does df.dropna() do?",
-        options: ["Removes missing values", "Fills missing values", "Imputes missing values", "Checks for missing values"],
-        answer: "Removes missing values",
-        explanation: "df.dropna() removes rows or columns containing missing values from the DataFrame entirely."
-    }
-]
-        };
+    "pageTitle": "Topic 2 Quiz",
+    "quizTitle": "Pandas & NumPy in Action",
+    "quizDescription": "Test your knowledge of Pandas and NumPy",
+    "questions": [
+        {
+            "question": "What is the purpose of a user-defined function in Python?",
+            "options": [
+                "To create reusable blocks of code",
+                "To process missing values",
+                "To filter rows and columns in a DataFrame",
+                "To visualize data"
+            ],
+            "answer": "To create reusable blocks of code",
+            "explanation": "User-defined functions allow you to create reusable blocks of code that can be called multiple times with different inputs."
+        },
+        {
+            "question": "Which of the following is a valid Python function call?",
+            "options": [
+                "calculate_profit",
+                "calculate_profit(200, 140)",
+                "call calculate_profit(200, 140)",
+                "def calculate_profit(200, 140)"
+            ],
+            "answer": "calculate_profit(200, 140)",
+            "explanation": "Use the function name followed by parentheses containing the arguments. In this example, the function receives 200 and 140."
+        },
+        {
+            "question": "What method is used to filter rows in a DataFrame based on a condition?",
+            "options": [
+                "df.isnull()",
+                "df.filter()",
+                "df.loc[condition]",
+                "df.fillna()"
+            ],
+            "answer": "df.loc[condition]",
+            "explanation": "The df.loc[] method is used to filter rows based on a condition in a pandas DataFrame."
+        },
+        {
+            "question": "How can you check for missing values in a DataFrame?",
+            "options": [
+                "df.isnull()",
+                "df.describe()",
+                "df.dropna()",
+                "df.mean()"
+            ],
+            "answer": "df.isnull()",
+            "explanation": "The df.isnull() method returns a DataFrame of the same shape with True where values are missing and False otherwise."
+        },
+        {
+            "question": "What is the first step when handling missing values in a dataset?",
+            "options": [
+                "Delete rows with missing values",
+                "Identify the missing data",
+                "Replace missing values with the mean",
+                "Ignore the missing values"
+            ],
+            "answer": "Identify the missing data",
+            "explanation": "The first step in handling missing values is always to identify where and how much data is missing using methods like df.isnull().sum()."
+        },
+        {
+            "question": "What happens when Python reaches a return statement in a function?",
+            "options": [
+                "It sends the result back and exits the function immediately",
+                "It prints the result and continues executing the function",
+                "It starts the function again",
+                "It ignores the return statement until the last line"
+            ],
+            "answer": "It sends the result back and exits the function immediately",
+            "explanation": "return sends the specified value to the caller and immediately exits the function. Instructions after return on the same execution path do not run."
+        },
+        {
+            "question": "Which of these is a correct function definition in Python?",
+            "options": [
+                "def my_function: return 5",
+                "def my_function(): return 5",
+                "function my_function(): return 5",
+                "function my_function: return 5"
+            ],
+            "answer": "def my_function(): return 5",
+            "explanation": "Python function definitions use the 'def' keyword followed by the function name, parentheses, and a colon."
+        },
+        {
+            "question": "What does the following code do?<pre><code class=\"language-python\">def add(a, b):\n    return a + b</code></pre>",
+            "options": [
+                "Adds two numbers",
+                "Subtracts two numbers",
+                "Multiplies two numbers",
+                "None of the above"
+            ],
+            "answer": "Adds two numbers",
+            "explanation": "The function takes two parameters (a and b) and returns their sum using the + operator."
+        },
+        {
+            "question": "What value does this function call return?<pre><code class=\"language-python\">def profit(revenue, cost, expense=0):\n    return revenue - cost - expense\n\nprofit(500, 300)</code></pre>",
+            "options": [
+                "200",
+                "150",
+                "0",
+                "An error because expense is missing"
+            ],
+            "answer": "200",
+            "explanation": "The third parameter has a default value of 0, so profit(500, 300) returns 500 - 300 - 0 = 200. No third argument is required."
+        },
+        {
+            "question": "What does df.head() do in pandas?",
+            "options": [
+                "Displays the first n rows",
+                "Displays the last n rows",
+                "Sorts the rows",
+                "Drops missing values"
+            ],
+            "answer": "Displays the first n rows",
+            "explanation": "By default, df.head() shows the first 5 rows, but you can specify a different number as an argument."
+        },
+        {
+            "question": "What method is used to select specific columns in pandas?",
+            "options": [
+                "df[['col1', 'col2']]",
+                "df.select('col1', 'col2')",
+                "df.choose(['col1', 'col2'])",
+                "df.columns('col1', 'col2')"
+            ],
+            "answer": "df[['col1', 'col2']]",
+            "explanation": "Using double brackets df[['col1', 'col2']] is the standard way to select multiple specific columns from a DataFrame."
+        },
+        {
+            "question": "What does the following function call return?<pre><code class=\"language-python\">def profit(revenue, cost):\n    return revenue - cost\n\nprofit(cost=140, revenue=200)</code></pre>",
+            "options": [
+                "60",
+                "-60",
+                "340",
+                "An error because the argument order is reversed"
+            ],
+            "answer": "60",
+            "explanation": "Named arguments are matched to parameters by name, not position. Here revenue is 200 and cost is 140, so the result is 60."
+        },
+        {
+            "question": "Which method is used to fill missing values in pandas?",
+            "options": [
+                "df.fillna()",
+                "df.dropna()",
+                "df.impute()",
+                "df.fill()"
+            ],
+            "answer": "df.fillna()",
+            "explanation": "df.fillna() replaces missing values with a specified value or using methods like forward fill or backward fill."
+        },
+        {
+            "question": "A DataFrame has row labels 10, 20 and 30, in that order. Which command selects the first two rows by position?",
+            "options": [
+                "df.iloc[0:2]",
+                "df.iloc[0:1]",
+                "df.loc[0:2]",
+                "df.iloc[10:20]"
+            ],
+            "answer": "df.iloc[0:2]",
+            "explanation": "iloc selects by integer position, starting at zero. The stop position is excluded, so 0:2 selects positions 0 and 1 (labels 10 and 20)."
+        },
+        {
+            "question": "What does the following function return?<pre><code class=\"language-python\">def square(x):\n    return x * x\n\nprint(square(4))</code></pre>",
+            "options": [
+                "16",
+                "8",
+                "4",
+                "Error"
+            ],
+            "answer": "16",
+            "explanation": "The square function multiplies the input by itself, so square(4) returns 4 * 4 = 16."
+        },
+        {
+            "question": "Which of the following filters rows where column 'A' is greater than 10?",
+            "options": [
+                "df[df['A'] > 10]",
+                "df.loc[df['A'] > 10]",
+                "df.query('A > 10')",
+                "All of the above"
+            ],
+            "answer": "All of the above",
+            "explanation": "All three methods are valid ways to filter rows in pandas based on a condition. They achieve the same result using different syntax."
+        },
+        {
+            "question": "What does df.dropna() do?",
+            "options": [
+                "Removes missing values",
+                "Fills missing values",
+                "Imputes missing values",
+                "Checks for missing values"
+            ],
+            "answer": "Removes missing values",
+            "explanation": "df.dropna() removes rows or columns containing missing values from the DataFrame entirely."
+        }
+    ]
+};
         // ============================================
         // DO NOT EDIT
         // ============================================
@@ -485,6 +455,8 @@
 
         // Set page title
         document.title = quizConfig.pageTitle;
+        document.getElementById('quiz-topic').textContent = quizConfig.pageTitle;
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
         
         // Set quiz title and description
         document.getElementById('quiz-title').textContent = quizConfig.quizTitle;
@@ -517,6 +489,10 @@
             // Update progress bar
             const progressPercentage = ((currentQuestionIndex + 1) / quizConfig.questions.length) * 100;
             progressElement.style.width = `${progressPercentage}%`;
+            document.getElementById('progress-bar').setAttribute('aria-valuenow', progressPercentage);
+            nextButton.innerHTML = currentQuestionIndex === quizConfig.questions.length - 1
+                ? 'View results <span class="btn-arrow" aria-hidden="true">→</span>'
+                : 'Next question <span class="btn-arrow" aria-hidden="true">→</span>';
 
             // Shuffle the options for this question
             const shuffledOptions = shuffleArray([...question.options]);
@@ -532,15 +508,15 @@
             }
 
             quizContainer.innerHTML = `
-                <div class="question">${question.question}</div>
-                <ul class="options">
+                <div class="question" id="question-text" role="heading" aria-level="2" tabindex="-1">${question.question}</div>
+                <ul class="options" role="radiogroup" aria-labelledby="question-text">
                     ${shuffledOptions
                         .map(
                             (option, index) => `
                                 <li>
                                     <label>
-                                        <input type="radio" name="option" value="${option}" />
-                                        ${option}
+                                        <input type="radio" name="option" value="${index}" />
+                                        <div class="option-content">${option}</div>
                                     </label>
                                 </li>
                             `
@@ -551,7 +527,8 @@
 
             nextButton.disabled = true;
             const options = document.querySelectorAll('input[name="option"]');
-            options.forEach(option => {
+            options.forEach((option, index) => {
+                option.value = shuffledOptions[index];
                 option.addEventListener('change', () => {
                     nextButton.disabled = false;
                 });
@@ -561,50 +538,52 @@
         // Show results with detailed feedback
         function showResult() {
             quizContainer.style.display = 'none';
-            nextButton.style.display = 'none';
+            document.getElementById('next-actions').hidden = true;
+            document.getElementById('quiz-progress').hidden = true;
             
-            // Determine emoji based on score
-            let emoji = "😞";
-            let message = "Keep practicing to improve!";
+            // Feedback based on score
+            let message = "Review the explanations below before trying again.";
             
             if (score === quizConfig.questions.length) {
-                emoji = "🏆";
-                message = "Congratulations! You are a Quiz Master!";
+                message = "Excellent work. All answers are correct.";
             } else if (score >= quizConfig.questions.length / 2) {
-                emoji = "🎉";
-                message = "Well done! Keep it up!";
+                message = "Good work. Review the answers below to build your understanding.";
             }
             
             resultContainer.innerHTML = `
-                <div class="result-emoji">${emoji}</div>
-                <div class="score">Your score: ${score}/${quizConfig.questions.length}</div>
-                <div style="text-align: center; margin-bottom: 20px; font-size: clamp(16px, 3.5vw, 18px);">${message}</div>
+                <section class="result-summary" aria-labelledby="result-heading">
+                    <p class="score-label" id="result-heading" tabindex="-1">Your score</p>
+                    <p class="score">${score}/${quizConfig.questions.length}</p>
+                    <p class="result-message">${message}</p>
+                </section>
                 <div class="feedback-container">
-                    <h2 style="text-align: center; color: #2c3e50; margin-bottom: 20px; font-size: clamp(18px, 4vw, 22px);">Detailed Feedback</h2>
+                    <h2>Answer review</h2>
                     ${userAnswers.map((item, index) => {
                         const isCorrect = item.userAnswer === item.correctAnswer;
                         return `
                             <div class="feedback-item">
                                 <div class="feedback-question">${index + 1}. ${item.question}</div>
                                 <div class="feedback-answer ${isCorrect ? 'correct' : 'incorrect'}">
-                                    <span class="feedback-label">Your answer:</span> ${item.userAnswer || "Not answered"}
+                                    <span class="feedback-label">${isCorrect ? "Correct" : "Incorrect"} · Your answer:</span> ${item.userAnswer || "Not answered"}
                                 </div>
                                 <div class="feedback-answer correct">
                                     <span class="feedback-label">Correct answer:</span> ${item.correctAnswer}
                                 </div>
-                                <div style="margin-top: 10px; font-style: italic; color: #7f8c8d; font-size: clamp(14px, 3vw, 16px);"> Explanation: ${item.explanation}</div>
+                                <p class="explanation"><strong>Explanation:</strong> ${item.explanation}</p>
 
                             </div>
                         `;
                     }).join('')}
                 </div>
                 <div class="btn-container">
-                    <button id="restart-btn" class="btn restart-btn">Take Quiz Again</button>
+                    <button id="restart-btn" class="btn restart-btn">Try again</button>
                 </div>
             `;
             
             // Add event listener for restart button
             document.getElementById('restart-btn').addEventListener('click', restartQuiz);
+            document.getElementById('result-heading').focus();
+            window.scrollTo(0, 0);
         }
 
         // Restart the quiz with new randomization
@@ -617,15 +596,19 @@
             shuffleArray(quizConfig.questions);
             
             quizContainer.style.display = 'block';
-            nextButton.style.display = 'inline-block';
+            document.getElementById('next-actions').hidden = false;
+            document.getElementById('quiz-progress').hidden = false;
             resultContainer.innerHTML = '';
             displayQuestion();
+            document.getElementById('question-text').focus();
+            window.scrollTo(0, 0);
         }
 
         // Next button event listener
         nextButton.addEventListener('click', () => {
             const selectedOption = document.querySelector('input[name="option"]:checked');
-            const userAnswer = selectedOption ? selectedOption.value : null;
+            if (!selectedOption) return;
+            const userAnswer = selectedOption.value;
             const correctAnswer = quizConfig.questions[currentQuestionIndex].answer;
             const explanation = quizConfig.questions[currentQuestionIndex].explanation;
             
@@ -644,6 +627,7 @@
             currentQuestionIndex++;
             if (currentQuestionIndex < quizConfig.questions.length) {
                 displayQuestion();
+                document.getElementById("question-text").focus();
             } else {
                 showResult();
             }
